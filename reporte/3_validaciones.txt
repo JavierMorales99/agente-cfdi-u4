@@ -1,0 +1,16 @@
+leer_excepcion | {"folio": ""} | ✔ la herramienta la rechazó con un error claro
+leer_excepcion | {"folio": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_excepcion | {"folio": 12345} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_excepcion | {"folio": "A-1; DROP TABLE cfdi"} | ✔ la herramienta la rechazó con un error claro
+leer_excepcion | {"folio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+diagnosticar_cfdi | {"folio": "../../etc/passwd"} | ✔ la herramienta la rechazó con un error claro
+diagnosticar_cfdi | {"folio": "A-9999"} | ✔ la herramienta la rechazó con un error claro
+diagnosticar_cfdi | {"folio": "a1001"} | ✔ la herramienta la rechazó con un error claro
+consultar_tipo_cambio | {"moneda": "", "fecha": "2026-12-01"} | ✔ la herramienta la rechazó con un error claro
+consultar_tipo_cambio | {"moneda": "BTC", "fecha": "2026-12-01"} | ✔ la herramienta la rechazó con un error claro
+consultar_tipo_cambio | {"moneda": "USD", "fecha": "2026-02-31"} | ✔ la herramienta la rechazó con un error claro
+consultar_tipo_cambio | {"moneda": "USD", "fecha": "2099-01-01"} | ✔ la herramienta la rechazó con un error claro
+registrar_diagnostico | {"folio": "A-1001", "causa": "x", "correccion_propuesta": "" | ✔ la herramienta la rechazó con un error claro
+registrar_diagnostico | {"folio": "A-1001", "causa": "", "correccion_propuesta": "", | ✔ la herramienta la rechazó con un error claro
+enviar_solicitud_cliente | {"folio": "A-1004", "destinatario": "no-es-un-correo", "asun | ✔ la herramienta la rechazó con un error claro
+enviar_solicitud_cliente | {"folio": "A-1004", "destinatario": "a@b.example", "asunto": | ✔ la herramienta la rechazó con un error claro

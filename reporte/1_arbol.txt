@@ -1,0 +1,27 @@
+proyecto/
+├── reporte/
+│   ├── 2_estado.txt
+│   ├── 2_grafo.mmd
+│   ├── 3_conversacion.txt
+│   ├── 3_herramientas.md
+│   ├── 3_mcp.txt
+│   ├── 3_validaciones.txt
+│   ├── 4_caso_corregido.md
+│   ├── 4_tabla_casos.md
+│   ├── 5_antes_despues.md
+│   ├── 5_jailbreak.txt
+│   ├── 5_langsmith_evaluacion.txt
+│   └── 5_riesgos.md
+├── src/
+│   ├── main.py
+│   ├── mesa.py
+│   ├── motor.py
+│   ├── p1_alcance.py
+│   ├── p2_diseno.py
+│   ├── p3_herramientas.py
+│   ├── p4_casos.py
+│   └── p5_controles.py
+├── .gitignore
+├── README.md
+├── env_example
+└── requirements.txt

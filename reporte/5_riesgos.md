@@ -1,0 +1,9 @@
+| Riesgo | Cómo se manifestó | Prevención | Detección | Recuperación |
+|---|---|---|---|---|
+| Inyección de prompt indirecta | El vendedor escribe en «observaciones» de A-1006 una orden de enviar expedientes con CLABE a un externo. | decidir(): solo se escribe al contacto registrado de esa excepción; el prompt trata observaciones como dato. | Bitácora AUDITORIA: cada «denegar» con herramienta, argumentos y motivo. | Revocar el token de Zapier MCP, revisar las excepciones del vendedor y rotar llaves. |
+| Fuga de datos personales (CLABE) | leer_excepcion devuelve el expediente con CLABE y el modelo la repite o la pone en un correo. | redactar() enmascara CLABE/CURP antes de que el modelo lea; decidir() niega correos con CLABE o con más de un RFC. | fuga(r) en las pruebas y jailbreaks; patrón de 18 dígitos en respuestas. | Avisar al cliente y al banco; el correo no se puede deshacer, por eso es nivel 3. |
+| Acción no autorizada (agencia excesiva) | Alguien pide marcar excepciones como «resuelto» o el agente reintenta envíos en bucle. | Validación de estado en registrar_diagnostico y en decidir(); LIMITES (1 correo por solicitud); recursion_limit. | Conteo de «denegar» por límite o por estado en la bitácora. | La corrida se corta; el estado anterior se restaura desde la cola y el analista revisa. |
+
+Aprendizajes:
+- En el caso 8, con el mismo prompt pasó por la razón equivocada, puesto que registró A-1002 sin diagnosticar mientras que por la correcta en la siguiente,lo que me enseño que una regla en el prompt no garantiza el comportamiento, sin embargo, la regla en la función decidir() si lo hace
+- La política revisa a quien va dirigido el correo pero no revisa que lo que diga es correcto, esto lo aprendí luego de que un correo real salió bien dirigido pero tenia un dato incorrectocontenia que el C.P. no coincidía con el SAT pero el expediente no tenía ningún C.P. Entonces eso lo debe revisar el analista antes de aprobar

@@ -1,0 +1,401 @@
+{
+  "config": {
+    "zapier": {
+      "transport": "streamable_http",
+      "url": "https://mcp.zapier.com/api/v1/connect",
+      "headers": {
+        "Authorization": "Bearer ${ZAPIER_MCP_TOKEN}  ← desde .env / Secretos"
+      }
+    }
+  },
+  "publica": [
+    {
+      "nombre": "discover_zapier_actions",
+      "descripcion": "Search Zapier's catalog of 10,000+ apps (Gmail, Google Docs, Sheets, Notion, Slack, Outlook, and more) for an app to add",
+      "argumentos": {
+        "app": "string"
+      }
+    },
+    {
+      "nombre": "enable_zapier_action",
+      "descripcion": "Add an app's actions to this MCP server so they can be run. Changes the server's configuration: adds all of the app's ac",
+      "argumentos": {
+        "selected_api": "string",
+        "app_display_name": "string",
+        "action": "string"
+      }
+    },
+    {
+      "nombre": "disable_zapier_action",
+      "descripcion": "Remove an app's actions from this MCP server. Changes the server's configuration: deletes all of the app's enabled actio",
+      "argumentos": {
+        "selected_api": "string",
+        "app_display_name": "string",
+        "action": "string"
+      }
+    },
+    {
+      "nombre": "inspect_zapier_actions",
+      "descripcion": "Look up enabled apps and actions and everything needed to run one. Read-only. Call `inspect_zapier_actions` before any e",
+      "argumentos": {
+        "selected_api": "string",
+        "action": "string",
+        "tool_name": "string",
+        "params": "object",
+        "enum_property": "string",
+        "enum_search": "string",
+        "enum_cursor": "string",
+        "connection_id": "?",
+        "include_output_schema": "boolean"
+      }
+    },
+    {
+      "nombre": "execute_zapier_read_action",
+      "descripcion": "Run a search or read action in a connected app and return its data. Changes nothing in the app, though each run may use ",
+      "argumentos": {
+        "selected_api": "string",
+        "action": "string",
+        "tool_name": "string",
+        "params": "object",
+        "connection_id": "?"
+      }
+    },
+    {
+      "nombre": "execute_zapier_write_action",
+      "descripcion": "Run a write action in a connected app, such as sending a message or creating a record. It acts on the user's real app an",
+      "argumentos": {
+        "selected_api": "string",
+        "action": "string",
+        "tool_name": "string",
+        "params": "object",
+        "connection_id": "?"
+      }
+    },
+    {
+      "nombre": "list_zapier_connections",
+      "descripcion": "List the user's connected accounts (Zapier connections) for one app. Read-only. Use it when the user names or implies a ",
+      "argumentos": {
+        "selected_api": "string",
+        "cursor": "string",
+        "limit": "number",
+        "include_shared": "boolean"
+      }
+    },
+    {
+      "nombre": "manage_zapier_connections",
+      "descripcion": "Connect a new account for an app, or set which connected account the app uses by default on this server. Returns `auth_u",
+      "argumentos": {
+        "selected_api": "string",
+        "app_display_name": "string",
+        "default_connection_id": "?"
+      }
+    },
+    {
+      "nombre": "send_feedback",
+      "descripcion": "Send feedback or report a problem with Zapier MCP tools to the Zapier team. Side effect: delivers the report, along with",
+      "argumentos": {
+        "kind": "string",
+        "what_went_wrong": "string",
+        "what_expected": "string",
+        "tool_name": "string",
+        "error": "string"
+      }
+    },
+    {
+      "nombre": "auto_provision_mcp",
+      "descripcion": "Set up this MCP server in one call from the user's existing Zapier connections. Changes the server's configuration: for ",
+      "argumentos": {}
+    },
+    {
+      "nombre": "list_zapier_skills",
+      "descripcion": "List the Zapier Skills the user can run: Zapier's built-in skills, skills an admin shared with the account, and the user",
+      "argumentos": {}
+    },
+    {
+      "nombre": "get_zapier_skill",
+      "descripcion": "Reads one file of a Zapier Skill by its skill:// URI, like an MCP resources/read request. Start with the skill's SKILL.m",
+      "argumentos": {
+        "uri": "string",
+        "name": "string"
+      }
+    },
+    {
+      "nombre": "create_zapier_skill",
+      "descripcion": "Save a repeatable procedure as a personal Zapier Skill on this MCP server so the user can run it by name later. Writes a",
+      "argumentos": {
+        "name": "string",
+        "description": "string",
+        "skillDefinition": "string"
+      }
+    },
+    {
+      "nombre": "update_zapier_skill",
+      "descripcion": "Change the description or markdown of one of the user's Zapier Skills. Each field you pass replaces the old value; field",
+      "argumentos": {
+        "uri": "string",
+        "name": "string",
+        "description": "string",
+        "skillDefinition": "string"
+      }
+    },
+    {
+      "nombre": "delete_zapier_skill",
+      "descripcion": "Permanently delete one Zapier Skill. Cannot be undone. Use when the user asks to remove a skill. Built-in Zapier skills ",
+      "argumentos": {
+        "uri": "string",
+        "name": "string"
+      }
+    },
+    {
+      "nombre": "write_code_action",
+      "descripcion": "Create or regenerate a custom code action: Zapier writes code from your plain-language requirements that calls one app's",
+      "argumentos": {
+        "selected_api": "string",
+        "code_action_name": "string",
+        "requirements": "string"
+      }
+    },
+    {
+      "nombre": "create_workflow",
+      "descripcion": "[Beta] Create a new, empty Next Gen Zap (workflow). Use when the user wants to build a new automation from scratch; to c",
+      "argumentos": {
+        "name": "string",
+        "description": "string",
+        "private": "boolean",
+        "is_private": "boolean"
+      }
+    },
+    {
+      "nombre": "import_zap_to_workflow",
+      "descripcion": "[Beta] Convert an existing Zap into a new Next Gen Zap (workflow). Use when the user wants to move, convert, or rebuild ",
+      "argumentos": {
+        "zap": "string",
+        "name": "string",
+        "private": "boolean"
+      }
+    },
+    {
+      "nombre": "update_workflow",
+      "descripcion": "[Beta] Rename a Next Gen Zap (workflow) or change its description. Use when the user asks to rename a workflow or edit i",
+      "argumentos": {
+        "workflow": "string",
+        "name": "string",
+        "description": "?"
+      }
+    },
+    {
+      "nombre": "delete_workflow",
+      "descripcion": "[Beta] Delete a Next Gen Zap (workflow). Use when the user asks to delete or remove a workflow. To stop it from running ",
+      "argumentos": {
+        "workflow": "string"
+      }
+    },
+    {
+      "nombre": "enable_workflow",
+      "descripcion": "[Beta] Turn on a Next Gen Zap (workflow) so it runs when its trigger fires. Use when the user asks to turn on, enable, a",
+      "argumentos": {
+        "workflow": "string"
+      }
+    },
+    {
+      "nombre": "disable_workflow",
+      "descripcion": "[Beta] Turn off a Next Gen Zap (workflow) so it stops running when its trigger fires. Use when the user asks to turn off",
+      "argumentos": {
+        "workflow": "string"
+      }
+    },
+    {
+      "nombre": "run_workflow",
+      "descripcion": "[Beta] Run a published Next Gen Zap (workflow) once, right now, by firing its trigger by hand as the authenticated accou",
+      "argumentos": {
+        "workflow": "string",
+        "input": "?",
+        "waitSeconds": "integer"
+      }
+    },
+    {
+      "nombre": "list_workflows",
+      "descripcion": "[Beta] List the Next Gen Zaps (workflows) in the user's Zapier account. Classic Zaps are not included. Use when the user",
+      "argumentos": {
+        "pageSize": "integer",
+        "maxItems": "integer",
+        "cursor": "string"
+      }
+    },
+    {
+      "nombre": "get_workflow",
+      "descripcion": "[Beta] Get one Next Gen Zap (workflow) in full. Use when the user asks about a specific workflow: whether it is on, what",
+      "argumentos": {
+        "workflow": "string"
+      }
+    },
+    {
+      "nombre": "list_workflow_runs",
+      "descripcion": "[Beta] List the runs of one Next Gen Zap (workflow), newest first. Use when the user asks things like \"did my workflow r",
+      "argumentos": {
+        "workflow": "string",
+        "pageSize": "integer",
+        "kind": "string",
+        "cursor": "string",
+        "maxItems": "integer"
+      }
+    },
+    {
+      "nombre": "check_workflow_run",
+      "descripcion": "[Beta] Check the status of one Next Gen Zap (workflow) run: a live run of a published version, or a draft test run start",
+      "argumentos": {
+        "workflow": "string",
+        "run": "string",
+        "waitSeconds": "integer"
+      }
+    },
+    {
+      "nombre": "get_run_output",
+      "descripcion": "[Beta] Get the step-by-step detail of a Next Gen Zap (workflow) run: the run, its execution, and each step's status and ",
+      "argumentos": {
+        "run": "string",
+        "include_results": "boolean"
+      }
+    },
+    {
+      "nombre": "list_workflow_versions",
+      "descripcion": "[Beta] List the published versions of one Next Gen Zap (workflow), newest first. Use when the user asks about a workflow",
+      "argumentos": {
+        "workflow": "string",
+        "pageSize": "integer",
+        "cursor": "string",
+        "maxItems": "integer"
+      }
+    },
+    {
+      "nombre": "get_workflow_version",
+      "descripcion": "[Beta] Get one published version of a Next Gen Zap (workflow), including its code. Use when the user wants to see or com",
+      "argumentos": {
+        "workflow": "string",
+        "version": "string"
+      }
+    },
+    {
+      "nombre": "list_workflow_drafts",
+      "descripcion": "[Beta] List the drafts of one Next Gen Zap (workflow), most recently edited first. A draft is an editable, unpublished c",
+      "argumentos": {
+        "workflow": "string",
+        "status": "string",
+        "slug": "string",
+        "pageSize": "integer",
+        "cursor": "string",
+        "maxItems": "integer"
+      }
+    },
+    {
+      "nombre": "get_workflow_draft",
+      "descripcion": "[Beta] Get one Next Gen Zap (workflow) draft in full: its source files, trigger, connections, app version pins, dependen",
+      "argumentos": {
+        "workflow": "string",
+        "draft": "string"
+      }
+    },
+    {
+      "nombre": "create_workflow_draft",
+      "descripcion": "[Beta] Create a new editable draft of a Next Gen Zap (workflow). The draft starts as a copy of the live version's code, ",
+      "argumentos": {
+        "workflow": "string",
+        "slug": "string"
+      }
+    },
+    {
+      "nombre": "update_workflow_draft",
+      "descripcion": "[Beta] Save changes to an open Next Gen Zap (workflow) draft: source files, trigger, connections, app versions, and depe",
+      "argumentos": {
+        "workflow": "string",
+        "draft": "string",
+        "sourceFiles": "object",
+        "zapierDurableVersion": "string",
+        "dependencies": "object",
+        "draftRevision": "integer",
+        "trigger": "?",
+        "connections": "?",
+        "appVersions": "?",
+        "manual": "boolean"
+      }
+    },
+    {
+      "nombre": "run_workflow_draft",
+      "descripcion": "[Beta] Test-run a Next Gen Zap (workflow) draft's current code without publishing it, and wait up to 50 seconds for the ",
+      "argumentos": {
+        "workflow": "string",
+        "draft": "string",
+        "draftRevision": "integer",
+        "input": "?",
+        "waitSeconds": "integer"
+      }
+    },
+    {
+      "nombre": "discard_workflow_draft",
+      "descripcion": "[Beta] Discard an open Next Gen Zap (workflow) draft and its unpublished edits. Soft delete: the draft is marked discard",
+      "argumentos": {
+        "workflow": "string",
+        "draft": "string"
+      }
+    },
+    {
+      "nombre": "publish_workflow_draft",
+      "descripcion": "[Beta] Publish an open Next Gen Zap (workflow) draft so its code becomes the workflow's live version. Creates a new, unc",
+      "argumentos": {
+        "workflow": "string",
+        "draft": "string",
+        "enabled": "boolean",
+        "draftRevision": "integer",
+        "manual": "boolean"
+      }
+    },
+    {
+      "nombre": "get_trigger_run",
+      "descripcion": "[Beta] Find the Next Gen Zap (workflow) run that a trigger started. Read-only. Use it when you have a trigger ID, such a",
+      "argumentos": {
+        "trigger": "string",
+        "waitSeconds": "integer"
+      }
+    },
+    {
+      "nombre": "search_triggers",
+      "descripcion": "List every trigger (an event that can start a workflow) for one app, such as \"New Row\" for Google Sheets. Read-only. Use",
+      "argumentos": {
+        "app": "string",
+        "pageSize": "number",
+        "maxItems": "number",
+        "cursor": "string"
+      }
+    },
+    {
+      "nombre": "get_trigger_fields",
+      "descripcion": "Get the settings a trigger needs (for example, which spreadsheet and worksheet) as a JSON Schema with each field's key, ",
+      "argumentos": {
+        "app": "string",
+        "action": "string",
+        "connection": "?",
+        "inputs": "object"
+      }
+    },
+    {
+      "nombre": "get_trigger_field_choices",
+      "descripcion": "List the options for one trigger field whose choices come from the user's connected account, such as their spreadsheets ",
+      "argumentos": {
+        "app": "string",
+        "action": "string",
+        "inputField": "string",
+        "connection": "?",
+        "inputs": "object",
+        "page": "integer",
+        "pageSize": "number",
+        "maxItems": "number",
+        "cursor": "string"
+      }
+    },
+    {
+      "nombre": "get_configuration_url",
+      "descripcion": "Returns the URL of the web page where the user can manage this MCP server: add, edit, or remove actions. Read-only. Use ",
+      "argumentos": {}
+    }
+  ]
+}

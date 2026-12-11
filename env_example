@@ -1,0 +1,8 @@
+GEMINI_API_KEY=pega-aqui-tu-llave
+GEMINI_MODEL=gemini-3.1-flash-lite
+ZAPIER_MCP_TOKEN=pega-aqui-tu-token
+ZAPIER_GMAIL_TOOL=gmail_send_email
+# Opcional: trazas en LangSmith
+LANGSMITH_TRACING=false
+LANGSMITH_API_KEY=
+LANGSMITH_PROJECT=proyecto-4-4
